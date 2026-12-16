@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../app/navigation.dart';
+import '../../config.dart';
 import '../constants/api_constants.dart';
 import '../errors/app_exception.dart';
 
@@ -17,8 +18,8 @@ class DioClient {
     final dio = Dio(
       BaseOptions(
         baseUrl: ApiConstants.baseUrl,
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 15),
+        connectTimeout: kIsWeb ? AppConfig.webTimeout : const Duration(seconds: 10),
+        receiveTimeout: kIsWeb ? AppConfig.webTimeout : const Duration(seconds: 15),
         headers: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',

@@ -26,6 +26,16 @@ Route::get('/v1/health', function () {
     ], 200);
 });
 
+// A separate readiness check verifies a migrated table without exposing user data.
+Route::get('/v1/ready', function () {
+    try {
+        \Illuminate\Support\Facades\DB::table('users')->select('id')->limit(1)->get();
+        return response()->json(['ready' => true])->header('Cache-Control', 'no-store');
+    } catch (\Throwable $error) {
+        return response()->json(['ready' => false], 503)->header('Cache-Control', 'no-store');
+    }
+});
+
 // Public routes (no token needed):
 Route::prefix('v1/auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config.dart';
 import '../app/navigation.dart';
@@ -48,8 +49,8 @@ class AuthService {
   void _init() {
     _dio = Dio(BaseOptions(
       baseUrl: AppConfig.baseUrl,
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
+      connectTimeout: kIsWeb ? AppConfig.webTimeout : const Duration(seconds: 10),
+      receiveTimeout: kIsWeb ? AppConfig.webTimeout : const Duration(seconds: 10),
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',

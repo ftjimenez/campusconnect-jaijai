@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import 'package:go_router/go_router.dart';
@@ -194,10 +195,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
 
-              const SizedBox(height: 20),
+              if (kDebugMode) const SizedBox(height: 20),
 
-              // Quick login helper chips for testing
-              Wrap(
+              // Preset logins are for local debugging only.
+              if (kDebugMode) Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 8,
                 children: [
